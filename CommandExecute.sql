@@ -2,12 +2,12 @@
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[CommandExecute]') AND type in (N'P', N'PC'))
-BEGIN
-EXEC dbo.sp_executesql @statement = N'CREATE PROCEDURE [dbo].[CommandExecute] AS'
-END
-GO
-ALTER PROCEDURE [dbo].[CommandExecute]
+--IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[CommandExecute]') AND type in (N'P', N'PC'))
+--BEGIN
+--EXEC dbo.sp_executesql @statement = N'CREATE PROCEDURE [dbo].[CommandExecute] AS'
+--END
+--GO
+CREATE OR ALTER PROCEDURE [dbo].[CommandExecute]
 
 @DatabaseContext nvarchar(max),
 @Command nvarchar(max),
@@ -290,4 +290,5 @@ BEGIN
 
 END
 GO
+
 
